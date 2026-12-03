@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#282826" />
+    <title>Privacy policy | Keepsake</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #f7f5ef; color: #282826; font-family: system-ui, sans-serif; line-height: 1.65; }
+      a { color: #843709; overflow-wrap: anywhere; text-underline-offset: 3px; }
+      a:focus-visible { outline: 3px solid #e66c28; outline-offset: 3px; }
+      header { border-bottom: 1px solid #282826; background: #fffefa; }
+      .header-inner { max-width: 860px; margin: auto; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+      .brand { color: #282826; font-size: 23px; font-weight: 750; letter-spacing: -1px; text-decoration: none; }
+      .brand span { color: #d65a19; }
+      .back { font-size: 14px; font-weight: 600; }
+      main { max-width: 860px; margin: auto; padding: 56px 24px 70px; }
+      .eyebrow { color: #a74410; font: 600 11px ui-monospace, monospace; letter-spacing: 1px; text-transform: uppercase; }
+      h1 { font-size: clamp(38px, 7vw, 58px); letter-spacing: -2px; line-height: 1.1; margin: 12px 0; }
+      .updated { color: #66645f; font-size: 13px; margin-bottom: 32px; }
+      article { background: #fffefa; border: 1px solid #282826; border-radius: 12px; box-shadow: 3px 3px 0 #282826; padding: clamp(22px, 5vw, 42px); }
+      section + section { margin-top: 30px; }
+      h2 { font-size: 20px; letter-spacing: -.4px; line-height: 1.3; margin: 0 0 10px; }
+      p, ul { font-size: 15px; margin: 0 0 12px; }
+      ul { padding-left: 22px; }
+      li + li { margin-top: 8px; }
+      section > :last-child { margin-bottom: 0; }
+      .request { background: #fff3e7; border: 1px solid #282826; border-radius: 9px; padding: 20px; }
+      footer { margin-top: 30px; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <a class="brand" href="/">keepsake<span>.</span></a>
+        <a class="back" href="/">Back to bookmarks</a>
+      </div>
+    </header>
+    <main>
+      <p class="eyebrow">Your data, explained</p>
+      <h1>Privacy policy.</h1>
+      <p class="updated">Last updated: December 3, 2026</p>
+      <article>
+        <section>
+          <h2>About Keepsake</h2>
+          <p>Keepsake is a bookmark manager. This policy explains how the app handles information when you use its local preview or create an account. For privacy questions, contact <a href="mailto:mitchvwebsolutions@gmail.com">mitchvwebsolutions@gmail.com</a>.</p>
+        </section>
+        <section>
+          <h2>Information we handle</h2>
+          <ul>
+            <li><strong>Account information:</strong> Amazon Cognito manages account information such as your email address and authentication details. Keepsake uses an account identifier to associate your bookmarks with your account.</li>
+            <li><strong>Bookmarks:</strong> When signed in, the app stores the URLs, titles, descriptions, categories, and creation dates of your bookmarks in Amazon DynamoDB.</li>
+            <li><strong>Technical information:</strong> AWS services process requests to operate and protect the app. Operational records can include technical details such as timestamps, request information, and errors. If you contact us, we also receive the information you include in your message.</li>
+          </ul>
+          <p>Please avoid putting sensitive information in bookmark titles, descriptions, or URLs.</p>
+        </section>
+        <section>
+          <h2>How information is used and shared</h2>
+          <p>Information is used to sign you in, save and retrieve your bookmarks, operate and troubleshoot the service, respond to requests, and help protect the app. AWS services, including Cognito, API Gateway, Lambda, DynamoDB, S3, CloudFront, and CloudWatch, process or store information as needed to provide the service.</p>
+          <p>The main app loads fonts from Google Fonts, which receives the requests needed to deliver them. Links you open from your bookmarks lead to other websites with their own privacy practices.</p>
+        </section>
+        <section>
+          <h2>Browser storage and local preview</h2>
+          <p>When signed out, your preview bookmarks are saved in this browser's local storage, separately from any account. They are not automatically imported into your cloud collection and may be visible to others using the same browser. Clearing site data removes the local preview. Sign-in also uses browser storage and Cognito's managed login to maintain an authentication session.</p>
+        </section>
+        <section>
+          <h2>Retention and deletion</h2>
+          <p>Cloud bookmarks remain in your account until you delete them or request account deletion. Account information remains in Cognito until the account is deleted. Lambda, CodeBuild, and CodePipeline log groups are configured for seven-day retention; other service records or backups, if enabled, may have different retention periods.</p>
+          <p>Deleting a cloud bookmark does not delete the separate local preview. To remove local preview data, clear this site's data in your browser. Clearing site data can also sign you out.</p>
+        </section>
+        <section id="account-deletion" class="request">
+          <h2>Request account deletion</h2>
+          <p>To request deletion of your account and its cloud bookmarks, email <a href="mailto:mitchvwebsolutions@gmail.com?subject=Keepsake%20account%20deletion%20request">mitchvwebsolutions@gmail.com</a> from the email address associated with your Keepsake account. Requests are handled manually, and we may need to verify your identity before deleting data. Do not send your password or authentication tokens.</p>
+          <p>Deleting your account does not clear local preview bookmarks on your devices. You can remove those separately by clearing this site's browser data. Some operational records or backups may remain according to their retention settings.</p>
+        </section>
+        <section>
+          <h2>Questions and privacy requests</h2>
+          <p>For questions or requests concerning your information, including access or correction where applicable, email <a href="mailto:mitchvwebsolutions@gmail.com">mitchvwebsolutions@gmail.com</a>. Applicable privacy rights depend on your location.</p>
+        </section>
+        <section>
+          <h2>Changes to this policy</h2>
+          <p>This page may be updated as Keepsake changes. The date at the top shows when the policy was last updated.</p>
+        </section>
+      </article>
+      <footer><a href="/">Back to Keepsake</a></footer>
+    </main>
+  </body>
+</html>

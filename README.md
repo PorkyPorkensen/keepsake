@@ -19,6 +19,10 @@ Create, edit, delete, search, and filter bookmarks. While signed out, the local 
 
 New bookmarks use one of six categories: Study, Inspiration, Entertainment, Financial, Gaming, or Other (the default). Previously saved custom categories are preserved and can be changed when editing.
 
+## Privacy and account deletion
+
+The public privacy policy is served at `/privacy.html` and linked from the app footer. It includes a contact link for requesting account and cloud-bookmark deletion. Requests are handled manually; there is no automated account deletion feature. Verify the requester's identity without asking for passwords or tokens, remove the user's DynamoDB bookmarks and Cognito account, and confirm the outcome. Browser-local preview data must be cleared separately by the user. Review the policy whenever data handling, retention, or service configuration changes.
+
 ## Cognito sign-in
 
 The app uses Cognito managed login with the authorization-code flow and PKCE through `react-oidc-context` and `oidc-client-ts`. The local callback and logout URL are `http://localhost:5173/`; both must be allowed in the Cognito app client. The app client must be a public client without a secret, with authorization-code grant and the `openid` and `email` scopes enabled. These identifiers and URLs are public client configuration, not credentials. Never put a client secret or AWS credentials in frontend code.

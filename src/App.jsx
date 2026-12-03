@@ -312,7 +312,7 @@ function BookmarkApp({ auth }) {
               </article>)}
             </div> : <div className="empty-state"><span className="empty-icon"><Icon name="bookmark" size={24} /></span><h3>Nothing here just yet.</h3><p>{search || category !== null ? 'Try another search or choose a different collection.' : 'Save your first bookmark and start your collection.'}</p>{(search || category !== null) && <button className="text-button" onClick={() => { setSearch(''); setCategory(null) }}>Clear filters</button>}</div>}
           </section>
-          <footer className="footer"><span>MADE FOR THE THINGS WORTH KEEPING.</span><span>YOUR LITTLE CORNER OF THE WEB ✳</span></footer>
+          <footer className="footer"><span>MADE FOR THE THINGS WORTH KEEPING.</span><nav aria-label="Privacy and account"><a href="/privacy.html">Privacy policy</a><a href="/privacy.html#account-deletion">Request account deletion</a></nav><span>YOUR LITTLE CORNER OF THE WEB ✳</span></footer>
         </div>
       </main>
     </div>
