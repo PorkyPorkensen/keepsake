@@ -40,3 +40,9 @@ The `backend` directory contains a Node.js Lambda handler for an API Gateway HTT
 The handler requires `BOOKMARKS_TABLE` and routes `GET /bookmarks`, `POST /bookmarks`, `PUT /bookmarks/{bookmarkId}`, and `DELETE /bookmarks/{bookmarkId}`. Create and update requests include `url`, `title`, `description`, and `category`; URLs must include HTTP or HTTPS. List responses include `bookmarks` and `nextCursor`; supply the cursor on the next request until it is null.
 
 **Security requirement:** Every route must use an API Gateway HTTP API JWT authorizer configured for the correct Cognito issuer and client audience. The handler requires `token_use: access` and trusts the `sub` claim in API Gateway's authorizer context; it does not verify tokens itself. Do not expose a function URL, unauthenticated route, or other invocation path that allows callers to forge that context. Limit Lambda invocation permissions and grant its execution role only the required operations on the bookmark table.
+
+## Continuous integration
+
+`buildspec.yml` defines the CodeBuild build using Node.js 24 on a compatible managed Linux EC2 build image. It installs both packages from their lockfiles, runs the frontend API-client and backend offline tests, rejects lint warnings, and builds the frontend. Failed commands abort the build. Only the contents of `dist` are exported as the pipeline artifact; backend tests run but backend code is not deployed.
+
+This buildspec does not deploy to S3 or invalidate CloudFront. Those delivery steps and their scoped IAM permissions must be configured separately. Builds use AWS compute and can incur charges.

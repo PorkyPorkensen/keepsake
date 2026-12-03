@@ -1,0 +1,25 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 24
+    on-failure: ABORT
+    commands:
+      - npm ci
+      - npm --prefix backend ci
+  pre_build:
+    on-failure: ABORT
+    commands:
+      - node --test src/bookmarkApi.test.js
+      - npm --prefix backend test
+      - npm run lint -- --deny-warnings
+  build:
+    on-failure: ABORT
+    commands:
+      - npm run build
+
+artifacts:
+  base-directory: dist
+  files:
+    - '**/*'
