@@ -107,7 +107,7 @@ function BookmarkForm({ bookmark, onSave, onCancel, busy }) {
   return (
     <section className="form-panel" aria-labelledby="form-heading">
       <div className="form-heading">
-        <div><p className="eyebrow">YOUR COLLECTION</p><h2 id="form-heading">{bookmark ? 'Edit bookmark' : 'Save something good'}</h2></div>
+        <div><p className="eyebrow">YOUR COLLECTION IS LAME</p><h2 id="form-heading">{bookmark ? 'Edit bookmark' : 'Save something good'}</h2></div>
         <button type="button" className="text-button" onClick={onCancel} disabled={busy}>Cancel</button>
       </div>
       <form onSubmit={submit}>
