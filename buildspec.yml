@@ -23,3 +23,14 @@ artifacts:
   base-directory: dist
   files:
     - '**/*'
+  secondary-artifacts:
+    AssetArtifact:
+      base-directory: dist
+      files:
+        - 'assets/**/*'
+    PageArtifact:
+      base-directory: dist
+      files:
+        - '**/*'
+      exclude-paths:
+        - 'assets/**/*'

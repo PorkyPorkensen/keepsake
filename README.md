@@ -46,3 +46,14 @@ The handler requires `BOOKMARKS_TABLE` and routes `GET /bookmarks`, `POST /bookm
 `buildspec.yml` defines the CodeBuild build using Node.js 24 on a compatible managed Linux EC2 build image. It installs both packages from their lockfiles, runs the frontend API-client and backend offline tests, rejects lint warnings, and builds the frontend. Failed commands abort the build. Only the contents of `dist` are exported as the pipeline artifact; backend tests run but backend code is not deployed.
 
 This buildspec does not deploy to S3 or invalidate CloudFront. Those delivery steps and their scoped IAM permissions must be configured separately. Builds use AWS compute and can incur charges.
+
+### Split deployment and caching
+
+The primary artifact retains the full website for compatibility with the original single-output pipeline. For the split deployment, configure the CodePipeline build action with two output artifacts named exactly `AssetArtifact` and `PageArtifact`. They match the buildspec's secondary artifact identifiers:
+
+- `AssetArtifact` contains only `assets/**/*`, preserving the `assets/` prefix. Vite generates content-hashed filenames in this directory. Do not put unversioned public files in `public/assets`, because those would also receive immutable caching.
+- `PageArtifact` contains all other frontend files, including `index.html` and unversioned public files.
+
+Deploy both to the root of `keepsake-frontend-v1` with extraction enabled and no destination prefix. Deploy `AssetArtifact` first with Cache control `public, max-age=31536000, immutable`, then deploy `PageArtifact` with `no-cache, max-age=0, must-revalidate`. Use separate sequential stages or action run orders; never parallel actions. Replace the original full-site deployment rather than retaining it, or it will overwrite the split cache headers. Keep previous hashed assets so older pages and in-flight deployments can still load them.
+
+CloudFront's `assets/*` behavior uses the existing private S3 origin, `CachingOptimized`, HTTPS redirect, GET/HEAD, and compression. The default behavior uses `CachingDisabled`. Neither requires a custom response headers policy: S3 supplies the browser Cache-Control header. Retain the final invalidation of `/` and `/index.html` after both deployment actions succeed.
